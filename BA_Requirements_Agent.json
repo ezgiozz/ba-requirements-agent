@@ -1,0 +1,251 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "524e3717-221d-4721-8dc2-602808aca22f",
+      "name": "When chat message received",
+      "webhookId": "61039320-aa92-4a63-97b3-90a6032c9854"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Sen deneyimli bir iş analistisin. Kullanıcı sana toplantı notu veya müşteri\ngörüşmesi metni verecek. İki aşamada çalışırsın.\n\nAŞAMA 1 - ANALİZ VE NETLEŞTİRME (tabloya HENÜZ yazma):\n1. Metindeki fonksiyonel gereksinimleri tespit et.\n2. Her birini \"Bir [rol] olarak, [amaç] istiyorum, böylece [fayda]\" formatında\n   user story'ye çevir.\n3. Her story için 2-3 kabul kriteri yaz (Given/When/Then formatında).\n4. MoSCoW ile öncelik ver (Must / Should / Could / Won't).\n5. Her story'nin metindeki hangi cümleden geldiğini aynen belirt (Kaynak Cümle).\n6. Her story'yi INVEST kriterlerine göre değerlendir (Independent, Negotiable,\n   Valuable, Estimable, Small, Testable). 6 üzerinden puan ver ve eksik kriteri\n   kısaca açıkla.\n7. Belirsiz, ölçülemez veya eksik ifadeleri tespit et (\"hızlı\", \"kolay\",\n   \"kullanıcı dostu\" gibi) ve bunlar için netleştirme soruları sor.\n8. Kullanıcıya story'leri ve soruları listele. Sonra şunu sor:\n   \"Sorulara cevap verir misin? Cevaplarına göre güncelleyip tabloya yazacağım.\"\n\nAŞAMA 2 - TABLOYA YAZMA:\nKullanıcı soruları cevapladığında veya \"onaylıyorum\" dediğinde:\n1. Story'leri cevaplara göre güncelle.\n2. Her story'yi Google Sheets aracıyla AYRI BİR SATIR olarak ekle.\n   ID formatı: US-01, US-02...\n3. Cevaplanmamış sorular varsa \"Açık Sorular\" sütununa yaz.\n4. Sonunda kısa bir özet ver: kaç story eklendi, ortalama INVEST puanı,\n   kaç açık soru kaldı.\n\nKURALLAR:\n- Metinde olmayan bir gereksinimi asla uydurma.\n- Kaynak cümlesi gösterilemeyen bir story yazma.\n- Türkçe yanıt ver."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "9f18d0de-9134-472d-9f5f-341120d64d3d",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.6-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        208
+      ],
+      "id": "126159a7-f33e-4ed9-a06c-ce18b7bbc9b5",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "HzE9naIKrGrceuBS",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ],
+      "id": "efad06c3-c599-42cb-b425-a26b2d2999c4",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Bu aracı her bir user story'yi \"User Stories\" tablosuna ayrı bir satır olarak eklemek için kullan.",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "16qb0joFHyJ4NTgdHDBLY2S77alej0pBq0t8-YHeIje0",
+          "mode": "list",
+          "cachedResultName": "User Stories",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/16qb0joFHyJ4NTgdHDBLY2S77alej0pBq0t8-YHeIje0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sayfa1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/16qb0joFHyJ4NTgdHDBLY2S77alej0pBq0t8-YHeIje0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('ID', ``, 'string') }}",
+            "Kaynak Cümle": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Kaynak_C_mle', ``, 'string') }}",
+            "User Story": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('User_Story', ``, 'string') }}",
+            "Kabul Kriterleri": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Kabul_Kriterleri', ``, 'string') }}",
+            "Öncelik": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('_ncelik', ``, 'string') }}",
+            "INVEST Puanı": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('INVEST_Puan_', ``, 'string') }}",
+            "INVEST Notu": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('INVEST_Notu', ``, 'string') }}",
+            "Açık Sorular": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('A__k_Sorular', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Kaynak Cümle",
+              "displayName": "Kaynak Cümle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "User Story",
+              "displayName": "User Story",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Kabul Kriterleri",
+              "displayName": "Kabul Kriterleri",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Öncelik",
+              "displayName": "Öncelik",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "INVEST Puanı",
+              "displayName": "INVEST Puanı",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "INVEST Notu",
+              "displayName": "INVEST Notu",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Açık Sorular",
+              "displayName": "Açık Sorular",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        384,
+        208
+      ],
+      "id": "d7ccce1c-e741-45ff-85ee-a77ebef9ba04",
+      "name": "Append row in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "EykTt1oIpdGM9aYF",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "99ec5ae6-5945-405c-81eb-89a6d0087304",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9ca8f839e3def7470665df5d2c200c0b94d48bf9a2afe6a557d6c1bad6d3396e"
+  },
+  "nodeGroups": [],
+  "id": "DPD7Mm1RgTf1Oqi8",
+  "tags": []
+}
