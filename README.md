@@ -132,4 +132,4 @@ Agent iki farklı senaryoyla test edildi:
 ---
 
 **Geliştiren:** Ezgi Öz, Yönetim Bilişim Sistemleri, Yaşar Üniversitesi
-[LinkedIn](BURAYA-LINKEDIN-LINKI)
+[LinkedIn](https://www.linkedin.com/in/ezgi-oz-mis/)
